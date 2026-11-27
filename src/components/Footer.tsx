@@ -1,28 +1,37 @@
-import { motion } from "framer-motion";
-
 const Footer = () => {
   return (
-    <footer className="py-10 bg-[#06101c] border-t border-white/10 text-gray-400">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-        >
-          © {new Date().getFullYear()} Hafizur Rahman. All rights reserved.
-        </motion.p>
+    <footer className="py-8 bg-[#12110f] border-t border-[#efe9de]/8 text-[#8a847a]">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p className="text-sm">
+          © {new Date().getFullYear()} Hafizur Rahman
+        </p>
 
-        <div className="flex gap-6 text-sm">
-          <a href="#about" className="hover:text-emerald-400 transition">
+        <nav aria-label="Footer" className="flex items-center gap-6 text-sm">
+          <a
+            href="#home"
+            className="transition-colors duration-150 hover:text-[#efe9de]"
+          >
+            Home
+          </a>
+          <a
+            href="#about"
+            className="transition-colors duration-150 hover:text-[#efe9de]"
+          >
             About
           </a>
-          <a href="#projects" className="hover:text-emerald-400 transition">
+          <a
+            href="#projects"
+            className="transition-colors duration-150 hover:text-[#efe9de]"
+          >
             Projects
           </a>
-          <a href="#contact" className="hover:text-emerald-400 transition">
+          <a
+            href="#contact"
+            className="transition-colors duration-150 hover:text-[#efe9de]"
+          >
             Contact
           </a>
-        </div>
+        </nav>
       </div>
     </footer>
   );

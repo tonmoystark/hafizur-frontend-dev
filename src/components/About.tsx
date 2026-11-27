@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   SiReact,
   SiJavascript,
@@ -9,6 +9,7 @@ import {
 } from "react-icons/si";
 import { FaGithub } from "react-icons/fa";
 import { TbApi } from "react-icons/tb";
+import picture from "/picture.png";
 
 const skills = [
   { name: "React", icon: SiReact },
@@ -21,135 +22,124 @@ const skills = [
   { name: "GitHub", icon: FaGithub },
 ];
 
-import { useRef } from "react";
-import picture from "/picture.png";
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "spring",
-      stiffness: 80,
-      damping: 18,
-    },
-  },
-};
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const About = () => {
-  const ref = useRef(null);
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  // Continuous parallax transforms
-  const textY = useTransform(scrollYProgress, [0, 1], [40, -40]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [60, -60]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [0.95, 1.05]);
-  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.6], [0, 1, 1]);
-
   return (
     <section
       id="about"
-      ref={ref}
-      className="relative py-32 bg-[#0a192f] text-white overflow-hidden"
+      className="py-24 bg-[#161513] text-[#efe9de] border-t border-[#efe9de]/8"
     >
-      <motion.div
-        style={{ opacity }}
-        className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-start"
-      >
-        {/* LEFT — TEXT */}
-        <motion.div style={{ y: textY }} className="space-y-6 text-gray-300">
-          <motion.h2
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false }}
-            className="font-heading text-3xl md:text-4xl font-semibold tracking-tight leading-snug text-white"
-          >
-            About Me
-          </motion.h2>
-
-          <motion.p
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false }}
-          >
-            I’m a dedicated{" "}
-            <span className="text-emerald-400 font-medium">
-              Frontend Developer
-            </span>{" "}
-            who builds clean, responsive, and performance-focused web
-            applications with attention to detail and user experience.
-          </motion.p>
-
-          <motion.p
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false }}
-          >
-            I work primarily with React and TypeScript, designing modern
-            interfaces that combine technical precision with smooth interactions
-            and intuitive design systems.
-          </motion.p>
-        </motion.div>
-
-        {/* RIGHT — IMAGE */}
+      <div className="max-w-6xl mx-auto px-6 sm:px-8">
+        {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, x: 80, rotate: 3 }}
-          whileInView={{ opacity: 1, x: 0, rotate: 0 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
-          viewport={{ once: false, amount: 0.3 }}
-          style={{ y: imageY, scale: imageScale }}
-          whileHover={{ y: -8 }}
-          className="relative flex justify-center"
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.4, ease: EASE }}
+          className="mb-12"
         >
-          <div className="relative w-72 h-72 rounded-xl overflow-hidden border border-white/10 backdrop-blur-md">
-            {/* Ambient Border Glow */}
-            <div className="absolute inset-0 rounded-xl bg-linear-to-br from-emerald-400/20 to-cyan-400/20 blur-2xl" />
-
-            <img
-              src={picture}
-              alt="Hafizur Rahman"
-              className="relative z-10 w-full h-full object-cover rounded-xl"
-              loading="lazy"
-            />
-          </div>
+          <p className="font-mono-meta text-xs text-[#8a847a]">
+            <span className="text-[#e29443]">01</span> / About
+          </p>
+          <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-medium tracking-[-0.02em] leading-[1.15] text-[#efe9de]">
+            About me
+          </h2>
         </motion.div>
-      </motion.div>
 
-      {/* TECH STACK GRID */}
-      <div className="max-w-6xl mx-auto px-6 mt-24">
-        <h3 className="text-2xl font-semibold text-emerald-400 mb-10">
-          Tech Stack
-        </h3>
+        {/* Editorial bio + portrait */}
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className="lg:col-span-7 space-y-5 text-[15px] sm:text-base leading-[1.7] text-[#aaa398] max-w-xl"
+          >
+            <p>
+              I&apos;m a dedicated{" "}
+              <span className="text-[#efe9de] font-medium">
+                Frontend Developer
+              </span>{" "}
+              who builds clean, responsive, and performance-focused web
+              applications with attention to detail and user experience.
+            </p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-          {skills.map((skill, index) => {
-            const Icon = skill.icon;
+            <p>
+              I work primarily with React and TypeScript, designing interfaces
+              that combine technical precision with deliberate interactions and
+              maintainable component systems.
+            </p>
+          </motion.div>
 
-            return (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false }}
-                transition={{ delay: index * 0.05 }}
-                whileHover={{ scale: 1.05, y: -6 }}
-                className="group px-5 py-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md text-sm text-gray-300 flex items-center justify-center gap-3 transition"
-              >
-                <Icon className="w-5 h-5 text-gray-400 group-hover:text-emerald-400 transition" />
-                <span className="group-hover:text-white transition">
-                  {skill.name}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, delay: 0.06, ease: EASE }}
+            className="lg:col-span-5 flex lg:justify-end"
+          >
+            <div className="w-full max-w-[300px] rounded-2xl bg-[#1c1a18] border border-[#efe9de]/8 p-2">
+              <div className="rounded-lg overflow-hidden bg-[#12110f]">
+                <img
+                  src={picture}
+                  alt="Portrait of Hafizur Rahman at his studio desk"
+                  width={600}
+                  height={750}
+                  loading="lazy"
+                  className="w-full aspect-[4/5] object-cover object-top block"
+                />
+              </div>
+              <div className="px-2 pt-2.5 pb-1 flex items-center justify-between">
+                <span className="text-xs font-medium text-[#efe9de]">
+                  Hafizur Rahman
                 </span>
-              </motion.div>
-            );
-          })}
+                <span className="font-mono-meta text-xs text-[#8a847a]">
+                  React · TypeScript
+                </span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Tech stack */}
+        <div className="mt-20 pt-12 border-t border-[#efe9de]/8">
+          <div className="flex items-baseline justify-between gap-4 mb-6">
+            <h3 className="font-heading text-lg font-medium text-[#efe9de]">
+              Tech stack
+            </h3>
+            <span className="font-mono-meta text-xs text-[#8a847a]">
+              08 technologies
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {skills.map((skill, index) => {
+              const Icon = skill.icon;
+
+              return (
+                <motion.div
+                  key={skill.name}
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: Math.min(index, 5) * 0.04,
+                    ease: EASE,
+                  }}
+                  className="group h-12 px-4 rounded-lg bg-[#1c1a18] border border-[#efe9de]/8 flex items-center gap-3 transition-[background-color,border-color] duration-150 hover:bg-[#262421] hover:border-[#efe9de]/14"
+                >
+                  <span className="w-5 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4 text-[#8a847a] transition-colors duration-150 group-hover:text-[#e29443]" />
+                  </span>
+                  <span className="text-sm font-normal text-[#aaa398] transition-colors duration-150 group-hover:text-[#efe9de]">
+                    {skill.name}
+                  </span>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
